@@ -1,0 +1,15 @@
+# dsh-cache-coach: insert the host plugin into the profile layer stack.
+# A later profile cordis.patch.yml may replace this row's whole config by id.
+
+- insert:
+    - id: cache-coach
+      name: dsh-cache-coach
+      config:
+        # When true, inject a stable one-line notice for the NEXT model request
+        # after a prefix bust. Default false: the notice itself is a user-role
+        # snapshot and would otherwise sit in the request prefix.
+        injectAdvice: false
+        # Sessions kept in memory (LRU). Oldest traces drop first.
+        maxSessions: 32
+        # Assembly steps retained per session.
+        maxSteps: 40

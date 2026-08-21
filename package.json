@@ -1,0 +1,68 @@
+{
+  "name": "dsh-cache-coach",
+  "version": "0.1.0",
+  "description": "Prefix-cache coach for DeepSeek Harness: fingerprints each system-prompt assembly, names the first section/tool/context that would bust KV-cache reuse, and correlates the diagnosis with actual cache-hit tokens.",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./client": "./client/client.js"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "client"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test",
+    "check": "npm run typecheck && npm test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "kv-cache",
+    "prefix-cache",
+    "prompt-cache"
+  ],
+  "homepage": "https://github.com/LzqSuShi/dsh-cache-coach",
+  "bugs": {
+    "url": "https://github.com/LzqSuShi/dsh-cache-coach/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LzqSuShi/dsh-cache-coach.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
